@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Santa Sede Digital</title>
+  </head>
+  <body>
+    <h1>Santa Sede Digital</h1>
+    <pre id="salida">Cargando catálogos...</pre>
+
+    <script type="module">
+      import { cargarCatalogos } from "./js/supabase.js";
+
+      const salida = document.getElementById("salida");
+      const datos = await cargarCatalogos();
+      salida.textContent = datos
+        ? JSON.stringify(datos, null, 2)
+        : "Error al cargar catálogos";
+    </script>
+  </body>
+</html>
